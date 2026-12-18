@@ -1,95 +1,179 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to Fantrive</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
 
-<div class="error-container">
-  <div class="error-content">
-    <div class="icon-wrapper">
-      <i class="fa-solid fa-cloud main-cloud"></i>
-      <i class="fa-solid fa-circle-exclamation alert-dot"></i>
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 520px;
+            width: 100%;
+            padding: 40px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .shield-icon {
+            width: 56px;
+            height: 56px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 26px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .destination-url {
+            font-size: 0.9rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 6px;
+            word-break: break-all;
+            margin-bottom: 24px;
+            border: 1px solid #cbd5e1;
+            font-family: monospace;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .redirect-status {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .countdown {
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="shield-icon">🛡️</div>
+        <h1>Redirecting to Fantrive</h1>
+        <p>You are being redirected to Fantrive. Please review the destination link below:</p>
+
+        <div id="destination-display" class="destination-url">https://fantrive.com</div>
+
+        <div class="redirect-status">
+            Redirecting automatically in <span id="timer" class="countdown">6</span>s...
+        </div>
+
+        <div class="btn-group">
+            <a id="destination-link" href="https://fantrive.com" class="btn btn-primary">Proceed Now</a>
+            <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
+        </div>
+
+        <div class="footer-note">
+            Fantrive Redirect Notice
+        </div>
     </div>
-    
-    <p class="error-message">There was an error loading your data</p>
-    
-    <button id="retryBtn" class="retry-btn">
-      <i class="fa-solid fa-rotate-right"></i> Try Again
-    </button>
-  </div>
-</div>
-<style>
-  body {
-  margin: 0;
-  background-color: #0b1124; 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  font-family: 'Arial', sans-serif;
-}
 
-.error-content {
-  text-align: center;
-  color: #ffffff;
-}
-.icon-wrapper {
-  position: relative;
-  display: inline-block;
-  margin-bottom: 25px;
-}
+    <script>
+        // Target URL configuration
+        const targetURL = "https://fantrive.com";
 
-.main-cloud {
-  font-size: 80px;
-  color: #d1d5db; 
-}
+        // Update DOM elements safely
+        document.getElementById('destination-link').href = targetURL;
+        document.getElementById('destination-display').textContent = targetURL;
 
-.alert-dot {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  font-size: 24px;
-  color: #8e94a5;
-  background: #0b1124;
-  border-radius: 50%;
-}
+        let timeLeft = 6;
+        const timerElement = document.getElementById('timer');
 
-.error-message {
-  color: #717b91;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
+        // Countdown timer loop
+        const countdownInterval = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
 
-.retry-btn {
-  background: none;
-  border: none;
-  color: #fcc419;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 auto;
-  transition: transform 0.2s ease;
-}
-.retry-btn:active {
-  transform: scale(0.95);
-}
-
-.retry-btn i {
-  font-size: 16px;
-}
-</style>
-<script>
-  document.getElementById('retryBtn').addEventListener('click', function() {
-  const icon = this.querySelector('i');
-    
-  icon.classList.add('fa-spin');
-
-  this.style.opacity = "0.5";
-  this.style.pointerEvents = "none";
-  setTimeout(() => {
-    icon.classList.remove('fa-spin');
-    this.style.opacity = "1";
-    this.style.pointerEvents = "auto";
-    console.log("Data reload triggered!");
-  }, 2000);
-});
-</script>
+            if (timeLeft <= 0) {
+                clearInterval(countdownInterval);
+                window.location.replace(targetURL); // replace avoids back-button loops to this page
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
